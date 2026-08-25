@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* TIPOGRAFÍAS DE SI O NO MARINO CEVICHERÍA */
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-title: "Outfit", sans-serif;
+  --font-category: "Fredoka", sans-serif;
+  --font-dish: "Plus Jakarta Sans", sans-serif;
+  --font-slogan: "Outfit", sans-serif;
+  
+  /* PALETA DE COLORES NÁUTICA / MARINA DEL LOGOTIPO */
+  --color-primary: #0A3B82;       /* Azul Marino Profundo (Logo Marino) */
+  --color-primary-dark: #062352;  /* Azul Noche Abisal */
+  --color-primary-light: #1656B8; /* Azul Océano Brillante */
+  --color-secondary: #00A3FF;     /* Celeste / Cyan Vibrante (Logo SI O NO) */
+  --color-secondary-dark: #0084D6;/* Celeste Océano */
+  --color-accent: #FF9F1C;        /* Acento Dorado / Ají Limo Cálido */
+  --color-dark: #0B192C;          /* Texto Oscuro Elegante */
+  --color-light: #F4F8FC;         /* Fondo General Fresco Marino */
+  
+  --shadow-marine: 0 10px 30px -5px rgba(10, 59, 130, 0.15);
+  --shadow-glow: 0 0 25px rgba(0, 163, 255, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.6);
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-marine {
+  background: rgba(10, 59, 130, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* Custom scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Wave subtle floating decoration */
+@keyframes marineFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.marine-float {
+  animation: marineFloat 4s ease-in-out infinite;
+}
+
+/* Category header underline decoration */
+.category-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.category-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 48px;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+  border-radius: 9999px;
+}
